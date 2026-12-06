@@ -1,0 +1,2109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thermal Energy (Q = mcΔT) — Interactive Physics Lab & Assessment</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS & 7 CONFIGURABLE THEME VARIABLES
+       ============================================================ */
+    :root {
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      /* Default Theme: Wonderful Morning Sun */
+      --bg-grad-1: #0284c7;
+      --bg-grad-2: #7dd3fc;
+      --bg-grad-3: #fef08a;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-border: rgba(255, 255, 255, 0.75);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --accent-soft: rgba(234, 88, 12, 0.14);
+      --nav-bg: rgba(255, 255, 255, 0.86);
+      --input-bg: rgba(255, 255, 255, 0.96);
+      --input-border: #cbd5e1;
+      --badge-glow: rgba(234, 88, 12, 0.35);
+    }
+
+    /* 1. Santa Claus with Rudolf */
+    [data-theme="santa"] {
+      --bg-grad-1: #0f172a;
+      --bg-grad-2: #1e1b4b;
+      --bg-grad-3: #7f1d1d;
+      --card-bg: rgba(15, 23, 42, 0.84);
+      --card-border: rgba(248, 113, 113, 0.35);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --accent: #ef4444;
+      --accent-hover: #dc2626;
+      --accent-soft: rgba(239, 68, 68, 0.2);
+      --nav-bg: rgba(15, 23, 42, 0.9);
+      --input-bg: rgba(30, 41, 59, 0.92);
+      --input-border: #475569;
+      --badge-glow: rgba(250, 204, 21, 0.45);
+    }
+
+    /* 2. Snowman Theme */
+    [data-theme="snowman"] {
+      --bg-grad-1: #bae6fd;
+      --bg-grad-2: #e0f2fe;
+      --bg-grad-3: #f8fafc;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-border: rgba(125, 211, 252, 0.75);
+      --text-main: #0c4a6e;
+      --text-muted: #334155;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: rgba(2, 132, 199, 0.14);
+      --nav-bg: rgba(240, 249, 255, 0.9);
+      --input-bg: rgba(255, 255, 255, 0.96);
+      --input-border: #7dd3fc;
+      --badge-glow: rgba(14, 165, 233, 0.35);
+    }
+
+    /* 3. Christmas Chimney & Northern Aurora */
+    [data-theme="aurora"] {
+      --bg-grad-1: #020617;
+      --bg-grad-2: #064e3b;
+      --bg-grad-3: #3b0764;
+      --card-bg: rgba(9, 13, 28, 0.84);
+      --card-border: rgba(52, 211, 153, 0.35);
+      --text-main: #ecfdf5;
+      --text-muted: #a7f3d0;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.2);
+      --nav-bg: rgba(2, 6, 23, 0.9);
+      --input-bg: rgba(15, 23, 42, 0.92);
+      --input-border: #1e293b;
+      --badge-glow: rgba(52, 211, 153, 0.45);
+    }
+
+    /* 4. Rainy Season */
+    [data-theme="rainy"] {
+      --bg-grad-1: #1e293b;
+      --bg-grad-2: #334155;
+      --bg-grad-3: #0f766e;
+      --card-bg: rgba(15, 23, 42, 0.84);
+      --card-border: rgba(94, 234, 212, 0.3);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #14b8a6;
+      --accent-hover: #0d9488;
+      --accent-soft: rgba(20, 184, 166, 0.2);
+      --nav-bg: rgba(15, 23, 42, 0.9);
+      --input-bg: rgba(30, 41, 59, 0.92);
+      --input-border: #475569;
+      --badge-glow: rgba(45, 212, 191, 0.35);
+    }
+
+    /* 5. Typhoon Weather */
+    [data-theme="typhoon"] {
+      --bg-grad-1: #090d16;
+      --bg-grad-2: #1e293b;
+      --bg-grad-3: #312e81;
+      --card-bg: rgba(15, 23, 42, 0.88);
+      --card-border: rgba(129, 140, 248, 0.35);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --accent-soft: rgba(99, 102, 241, 0.22);
+      --nav-bg: rgba(9, 13, 22, 0.92);
+      --input-bg: rgba(30, 41, 59, 0.92);
+      --input-border: #475569;
+      --badge-glow: rgba(129, 140, 248, 0.45);
+    }
+
+    /* 6. Dry Season */
+    [data-theme="dry"] {
+      --bg-grad-1: #fef3c7;
+      --bg-grad-2: #fdba74;
+      --bg-grad-3: #ea580c;
+      --card-bg: rgba(255, 251, 235, 0.9);
+      --card-border: rgba(251, 146, 60, 0.55);
+      --text-main: #431407;
+      --text-muted: #7c2d12;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --accent-soft: rgba(217, 119, 6, 0.16);
+      --nav-bg: rgba(255, 251, 235, 0.9);
+      --input-bg: rgba(255, 255, 255, 0.96);
+      --input-border: #fdba74;
+      --badge-glow: rgba(245, 158, 11, 0.4);
+    }
+
+    /* 7. Wonderful Morning Sun */
+    [data-theme="morning"] {
+      --bg-grad-1: #0284c7;
+      --bg-grad-2: #7dd3fc;
+      --bg-grad-3: #fef08a;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-border: rgba(255, 255, 255, 0.75);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --accent-soft: rgba(234, 88, 12, 0.14);
+      --nav-bg: rgba(255, 255, 255, 0.86);
+      --input-bg: rgba(255, 255, 255, 0.96);
+      --input-border: #cbd5e1;
+      --badge-glow: rgba(234, 88, 12, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      background: linear-gradient(160deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 55%, var(--bg-grad-3) 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      margin: 0;
+      transition: background 0.5s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    .font-mono-code { font-family: var(--font-mono); }
+
+    #themeCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 1.25rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .nav-bar {
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--card-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .themed-input {
+      background: var(--input-bg);
+      border: 1.5px solid var(--input-border);
+      color: var(--text-main);
+      border-radius: 0.75rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .themed-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+      border-radius: 0.75rem;
+      font-weight: 700;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px var(--badge-glow);
+    }
+
+    .btn-accent:active:not(:disabled) { transform: translateY(0); }
+    .btn-accent:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .text-muted-theme { color: var(--text-muted); }
+
+    input[type="range"] {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Toast Notifications */
+    #toastContainer {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-width: 90vw;
+    }
+
+    .toast-item { animation: slideUpFade 0.28s ease forwards; }
+
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #scratchpadCanvas {
+      touch-action: none;
+      cursor: crosshair;
+    }
+  </style>
+</head>
+<body data-theme="morning">
+  <!-- Animated 7-Theme Background Canvas -->
+  <canvas id="themeCanvas" aria-hidden="true"></canvas>
+
+  <!-- Toast Notifications Container -->
+  <div id="toastContainer" role="status" aria-live="polite"></div>
+
+  <!-- Top Navigation Bar (Prepared to link from a landing page) -->
+  <header class="nav-bar sticky top-0 z-40 w-full">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Left: Back to Home & Brand -->
+      <div class="flex items-center gap-3">
+        <a href="index.html" id="backHomeLink" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold border border-current/20 hover:opacity-80 transition" title="Return to Landing Page">
+          <span>← Back to Home</span>
+        </a>
+        <div class="hidden sm:block">
+          <div class="text-xs font-bold uppercase tracking-wider opacity-75">Life Academy International • IGCSE Physics</div>
+          <div class="text-base font-extrabold leading-tight">Thermal Energy (Q = mcΔT)</div>
+        </div>
+      </div>
+
+      <!-- Right: Theme Selector, Audio Toggle, Save/Load -->
+      <div class="flex flex-wrap items-center gap-2">
+        <label for="themeSelect" class="sr-only">Select Visual Theme</label>
+        <select id="themeSelect" class="themed-input px-3 py-2 text-xs sm:text-sm font-semibold cursor-pointer" title="Choose Activity Theme">
+          <option value="morning">☀️ Wonderful Morning Sun</option>
+          <option value="santa">🎅 Santa Claus with Rudolf</option>
+          <option value="snowman">⛄ Snowman Theme</option>
+          <option value="aurora">🌌 Christmas Chimney & Northern Aurora</option>
+          <option value="rainy">🌧️ Rainy Season</option>
+          <option value="typhoon">🌀 Typhoon Weather</option>
+          <option value="dry">🏜️ Dry Season</option>
+        </select>
+
+        <!-- Sound Toggle -->
+        <button id="muteBtn" type="button" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-current/20 hover:opacity-85 transition flex items-center gap-1.5" title="Toggle Speaker Audio">
+          <span id="muteIcon">🔊</span>
+          <span class="hidden md:inline" id="muteLabel">Sound On</span>
+        </button>
+
+        <!-- Save Progress Button (Locked until >= 1 part completed) -->
+        <button id="saveProgressBtn" type="button" disabled class="btn-accent px-3 py-2 text-xs sm:text-sm flex items-center gap-1.5" title="Complete at least 1 part to unlock saving">
+          <span>💾</span>
+          <span class="hidden sm:inline">Save Progress</span>
+        </button>
+
+        <!-- Load Progress Button -->
+        <label for="loadProgressInput" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-current/20 hover:opacity-85 transition cursor-pointer flex items-center gap-1.5" title="Load Saved Progress (.json)">
+          <span>📂</span>
+          <span class="hidden sm:inline">Load</span>
+        </label>
+        <input id="loadProgressInput" type="file" accept=".json" class="hidden" />
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 max-w-6xl mx-auto px-4 py-6 space-y-6 pb-20">
+
+    <!-- Hero & Status Banner -->
+    <section class="glass-card p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2" style="background: var(--accent-soft); color: var(--accent);">Interactive Physics Lab &amp; Graded Assessment</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Thermal Energy Assessment (Q = mc&Delta;T)</h1>
+        <p class="text-sm sm:text-base text-muted-theme mt-1">
+          Explore specific heat capacity and particle motion in the interactive lab, then complete all 3 parts (15 points total). Score at least <strong>10/15</strong> to pass, or get <strong>15/15</strong> with 0 errors to earn the golden <strong>MASTER Badge</strong>!
+        </p>
+      </div>
+      <div class="flex flex-col items-start md:items-end gap-1.5 shrink-0">
+        <div class="text-sm font-bold">
+          Current Score: <span id="liveScoreDisplay" class="font-mono-code text-lg" style="color: var(--accent);">0 / 15</span>
+        </div>
+        <div id="saveStatusHint" class="text-xs text-muted-theme">
+          🔒 Save Progress unlocks after completing Part 1, 2, or 3.
+        </div>
+        <div class="text-xs font-semibold opacity-80">
+          📊 Total Completions on Device: <span id="headerCompletionCount" class="font-mono-code font-bold">0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 1: STUDENT PROFILE & SELFIE CAPTURE
+         ============================================================ -->
+    <section class="glass-card p-5 sm:p-6">
+      <h2 class="text-lg sm:text-xl font-extrabold mb-4 flex items-center gap-2">
+        <span>👤</span> Student Profile &amp; Selfie Capture
+      </h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Student Info Inputs -->
+        <div class="lg:col-span-7 space-y-4">
+          <div>
+            <label for="studentName" class="block text-sm font-bold mb-1.5">Student Full Name <span class="text-red-500">*</span></label>
+            <input id="studentName" type="text" placeholder="Enter your full name (appears on badges &amp; summary)" class="themed-input w-full px-4 py-3 text-base font-medium" autocomplete="name" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="studentGrade" class="block text-sm font-bold mb-1.5">Grade Level</label>
+              <select id="studentGrade" class="themed-input w-full px-4 py-3 text-base font-medium cursor-pointer">
+                <option value="Grade 10">Grade 10</option>
+                <option value="Grade 11">Grade 11</option>
+                <option value="Grade 12">Grade 12</option>
+              </select>
+            </div>
+            <div>
+              <label for="studentSection" class="block text-sm font-bold mb-1.5">Section</label>
+              <select id="studentSection" class="themed-input w-full px-4 py-3 text-base font-medium cursor-pointer">
+                <option value="Kings">Kings</option>
+                <option value="Ezra">Ezra</option>
+                <option value="Chronicles">Chronicles</option>
+                <option value="Daniel">Daniel</option>
+                <option value="Ezekiel">Ezekiel</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Formula & Specific Heat Capacity Reference Card -->
+          <div class="p-4 rounded-xl border border-current/15" style="background: var(--accent-soft);">
+            <div class="text-xs font-extrabold uppercase tracking-wider mb-2" style="color: var(--accent);">Formula &amp; Specific Heat Capacity (c) Reference</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs sm:text-sm font-mono-code">
+              <div>c<sub>water</sub> = 4186 J/(kg&middot;&deg;C)</div>
+              <div>c<sub>aluminum</sub> = 900 J/(kg&middot;&deg;C)</div>
+              <div>c<sub>concrete</sub> = 880 J/(kg&middot;&deg;C)</div>
+              <div>c<sub>steel</sub> = 450 J/(kg&middot;&deg;C)</div>
+              <div>c<sub>copper</sub> = 385 J/(kg&middot;&deg;C)</div>
+            </div>
+            <div class="mt-3 pt-2 border-t border-current/15 flex flex-wrap gap-x-5 gap-y-1 text-xs sm:text-sm font-mono-code font-semibold">
+              <span>Q = mc&Delta;T = mc(T<sub>f</sub> &minus; T<sub>i</sub>)</span>
+              <span>m = Q / (c&Delta;T)</span>
+              <span>&Delta;T = Q / (mc)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Selfie Capture Widget -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="w-full max-w-xs aspect-[4/3] rounded-2xl overflow-hidden border-2 border-dashed border-current/30 relative flex items-center justify-center bg-black/15">
+            <video id="cameraVideo" autoplay playsinline class="hidden w-full h-full object-cover"></video>
+            <img id="selfiePreview" alt="Student Selfie Preview" class="hidden w-full h-full object-cover" />
+            <div id="selfiePlaceholder" class="text-center p-4 text-sm text-muted-theme">
+              <div class="text-3xl mb-1">📸</div>
+              <div class="font-semibold">Take a Selfie or Upload Photo</div>
+              <div class="text-xs opacity-80 mt-0.5">Added to your downloadable summary</div>
+            </div>
+          </div>
+          <canvas id="selfieCanvas" class="hidden"></canvas>
+
+          <div class="mt-3 flex flex-wrap justify-center gap-2">
+            <button id="startCameraBtn" type="button" class="btn-accent px-3.5 py-2 text-xs sm:text-sm">📷 Start Camera</button>
+            <button id="captureSelfieBtn" type="button" class="hidden btn-accent px-3.5 py-2 text-xs sm:text-sm">✨ Take Selfie</button>
+            <button id="retakeSelfieBtn" type="button" class="hidden px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-current/25 hover:opacity-80">🔄 Retake</button>
+            <label for="uploadSelfieInput" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-current/25 hover:opacity-80 cursor-pointer">
+              🖼️ Upload Photo
+            </label>
+            <input id="uploadSelfieInput" type="file" accept="image/*" class="hidden" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 2: INTERACTIVE THERMAL ENERGY SIMULATION (Q = mcΔT)
+         ============================================================ -->
+    <section class="glass-card p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <h2 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">
+          <span>🔥</span> Interactive Thermal Energy Lab (Q = mc&Delta;T)
+        </h2>
+        <span class="text-xs font-semibold text-muted-theme">Observe particle kinetic energy, thermometer level &amp; heat transfer in real time</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <!-- Simulation Controls -->
+        <div class="lg:col-span-5 space-y-4">
+          <div>
+            <label for="simSubstance" class="block text-xs font-bold uppercase tracking-wider mb-1">Substance &amp; Specific Heat Capacity (c)</label>
+            <select id="simSubstance" class="themed-input w-full px-3.5 py-2.5 text-sm font-semibold cursor-pointer">
+              <option value="water">Water — 4186 J/(kg·°C)</option>
+              <option value="aluminum">Aluminum — 900 J/(kg·°C)</option>
+              <option value="concrete">Concrete — 880 J/(kg·°C)</option>
+              <option value="steel">Steel — 450 J/(kg·°C)</option>
+              <option value="copper">Copper — 385 J/(kg·°C)</option>
+            </select>
+          </div>
+
+          <!-- Mass Control -->
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <label for="simMass">Mass (m)</label>
+              <span class="font-mono-code"><span id="simMassVal">2.5</span> kg</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <input id="simMass" type="range" min="0.5" max="50" step="0.5" value="2.5" class="w-full" />
+              <input id="simMassNum" type="number" min="0.5" max="50" step="0.5" value="2.5" class="themed-input w-20 px-2 py-1 text-xs font-mono-code text-center" />
+            </div>
+          </div>
+
+          <!-- Ti Control -->
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <label for="simTi">Initial Temperature (T<sub>i</sub>)</label>
+              <span class="font-mono-code"><span id="simTiVal">20</span> &deg;C</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <input id="simTi" type="range" min="0" max="100" step="1" value="20" class="w-full" />
+              <input id="simTiNum" type="number" min="0" max="100" value="20" class="themed-input w-20 px-2 py-1 text-xs font-mono-code text-center" />
+            </div>
+          </div>
+
+          <!-- Tf Control -->
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <label for="simTf">Final Temperature (T<sub>f</sub>)</label>
+              <span class="font-mono-code"><span id="simTfVal">80</span> &deg;C</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <input id="simTf" type="range" min="0" max="150" step="1" value="80" class="w-full" />
+              <input id="simTfNum" type="number" min="0" max="150" value="80" class="themed-input w-20 px-2 py-1 text-xs font-mono-code text-center" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Visual Lab Canvas + Live Readouts -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="rounded-2xl overflow-hidden border border-current/20 bg-slate-900 relative">
+            <canvas id="simCanvas" width="640" height="260" class="w-full h-56 sm:h-64 block"></canvas>
+          </div>
+
+          <!-- Real-Time Formula Breakdown -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="p-3 rounded-xl border border-current/15 text-center" style="background: var(--accent-soft);">
+              <div class="text-[11px] font-bold uppercase opacity-75">&Delta;T = T<sub>f</sub> &minus; T<sub>i</sub></div>
+              <div id="simOutDT" class="font-mono-code font-extrabold text-sm sm:text-base mt-0.5">+60 &deg;C</div>
+            </div>
+            <div class="p-3 rounded-xl border border-current/15 text-center" style="background: var(--accent-soft);">
+              <div class="text-[11px] font-bold uppercase opacity-75">Heat Energy (J)</div>
+              <div id="simOutQJ" class="font-mono-code font-extrabold text-sm sm:text-base mt-0.5">627,900 J</div>
+            </div>
+            <div class="p-3 rounded-xl border border-current/15 text-center" style="background: var(--accent-soft);">
+              <div class="text-[11px] font-bold uppercase opacity-75">Heat Energy (kJ)</div>
+              <div id="simOutQkJ" class="font-mono-code font-extrabold text-sm sm:text-base mt-0.5">627.90 kJ</div>
+            </div>
+            <div class="p-3 rounded-xl border border-current/15 text-center" style="background: var(--accent-soft);">
+              <div class="text-[11px] font-bold uppercase opacity-75">Process</div>
+              <div id="simOutMode" class="font-bold text-xs sm:text-sm mt-1">🔥 Heating</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 3: INTERACTIVE SCRATCHPAD (PEN / STYLUS / TOUCH / MOUSE)
+         ============================================================ -->
+    <section class="glass-card p-4 sm:p-5">
+      <div class="flex items-center justify-between gap-2">
+        <button id="toggleScratchpadBtn" type="button" class="flex items-center gap-2 font-extrabold text-base sm:text-lg hover:opacity-80 transition">
+          <span>✏️</span>
+          <span>Interactive Scratchpad (Pen/Stylus, Touch &amp; Mouse)</span>
+          <span id="scratchpadChevron" class="text-sm opacity-75">▼</span>
+        </button>
+        <span class="text-xs text-muted-theme hidden sm:inline">Write out your Q = mc&Delta;T calculations directly on screen</span>
+      </div>
+
+      <div id="scratchpadBody" class="hidden mt-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-bold">Color:</span>
+              <button type="button" class="pen-color-btn w-6 h-6 rounded-full bg-slate-900 border-2 border-white shadow" data-color="#0f172a" title="Black"></button>
+              <button type="button" class="pen-color-btn w-6 h-6 rounded-full bg-blue-600 border-2 border-white shadow" data-color="#2563eb" title="Blue"></button>
+              <button type="button" class="pen-color-btn w-6 h-6 rounded-full bg-red-600 border-2 border-white shadow" data-color="#dc2626" title="Red"></button>
+              <button type="button" class="pen-color-btn w-6 h-6 rounded-full bg-emerald-600 border-2 border-white shadow" data-color="#059669" title="Green"></button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <label for="penThickness" class="text-xs font-bold">Size:</label>
+              <input id="penThickness" type="range" min="1" max="10" value="3" class="w-20" />
+            </div>
+            <button id="eraserBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-current/25 hover:opacity-80">🧽 Eraser</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="undoScratchBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-current/25 hover:opacity-80">↩️ Undo</button>
+            <button id="clearScratchBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-current/25 hover:opacity-80">🗑️ Clear</button>
+          </div>
+        </div>
+        <div class="w-full h-56 sm:h-64 rounded-xl overflow-hidden border border-current/20 bg-white">
+          <canvas id="scratchpadCanvas" class="w-full h-full block"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 4: THREE-PART GRADED ACTIVITY (15 POINTS)
+         ============================================================ -->
+    <section class="space-y-6">
+      <div class="glass-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold">📝 Graded Assessment (15 Points Total)</h2>
+          <p class="text-xs sm:text-sm text-muted-theme">
+            <strong>Rounding Rule:</strong> Answers can be rounded to <strong>two (2) decimal places</strong> (&plusmn;0.05 tolerance). Submit each part to unlock its personalized badge and enable Save Progress.
+          </p>
+        </div>
+        <div class="flex gap-2 text-xs font-bold">
+          <span id="pillPart1" class="px-3 py-1 rounded-full border border-current/20">Part 1: —/5</span>
+          <span id="pillPart2" class="px-3 py-1 rounded-full border border-current/20">Part 2: —/5</span>
+          <span id="pillPart3" class="px-3 py-1 rounded-full border border-current/20">Part 3: —/5</span>
+        </div>
+      </div>
+
+      <div id="quizPartsContainer" class="space-y-6"></div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 5: EARNED PERSONALIZED BADGES
+         ============================================================ -->
+    <section id="badgesSection" class="glass-card p-5 sm:p-6 hidden">
+      <h2 class="text-lg sm:text-xl font-extrabold mb-4 flex items-center gap-2">
+        <span>🏅</span> Earned Personalized Badges
+      </h2>
+      <div id="badgesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 6: COMPLETION SUMMARY & PNG EXPORT
+         ============================================================ -->
+    <section id="summarySection" class="glass-card p-5 sm:p-7 hidden border-2" style="border-color: var(--accent);">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--accent);">Activity Completed</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">Official Completion Summary</h2>
+        </div>
+        <div id="summaryPassBadge" class="px-4 py-2 rounded-full text-sm font-extrabold tracking-wide"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <!-- Selfie with Optional Golden Master Badge Overlay -->
+        <div class="md:col-span-4 flex flex-col items-center">
+          <div class="relative w-52 h-52 rounded-2xl overflow-hidden border-4 shadow-xl bg-slate-800 flex items-center justify-center" style="border-color: var(--accent);">
+            <img id="summarySelfieImg" alt="Student Selfie" class="hidden w-full h-full object-cover" />
+            <div id="summarySelfieFallback" class="text-center text-white/80 p-4 text-sm">
+              <div class="text-4xl mb-1">🎓</div>
+              <div>No Selfie Captured</div>
+            </div>
+            <!-- Master Badge Stamp on Selfie -->
+            <div id="summaryMasterOverlay" class="hidden absolute bottom-2 right-2 w-20 h-20 drop-shadow-lg"></div>
+          </div>
+          <div id="summaryMasterCaption" class="hidden mt-2 text-xs font-extrabold uppercase tracking-wider text-amber-500">
+            ★ Master Badge Awarded ★
+          </div>
+        </div>
+
+        <!-- Student Details & Score Breakdown -->
+        <div class="md:col-span-8 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div class="p-3 rounded-xl border border-current/15">
+              <div class="text-xs text-muted-theme">Student Name</div>
+              <div id="sumName" class="font-extrabold text-base">—</div>
+            </div>
+            <div class="p-3 rounded-xl border border-current/15">
+              <div class="text-xs text-muted-theme">Grade &amp; Section</div>
+              <div id="sumGradeSection" class="font-extrabold text-base">—</div>
+            </div>
+            <div class="p-3 rounded-xl border border-current/15">
+              <div class="text-xs text-muted-theme">Date &amp; Time Completed</div>
+              <div id="sumDate" class="font-bold">—</div>
+            </div>
+            <div class="p-3 rounded-xl border border-current/15">
+              <div class="text-xs text-muted-theme">Local Activity Database</div>
+              <div class="font-extrabold">Total Activity Completions: <span id="sumCompletions" class="font-mono-code" style="color: var(--accent);">0</span></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+            <div class="p-3 rounded-xl" style="background: var(--accent-soft);">
+              <div class="text-xs font-bold opacity-80">Part 1 (Q)</div>
+              <div id="sumP1" class="font-mono-code text-lg font-extrabold">0 / 5</div>
+            </div>
+            <div class="p-3 rounded-xl" style="background: var(--accent-soft);">
+              <div class="text-xs font-bold opacity-80">Part 2 (m)</div>
+              <div id="sumP2" class="font-mono-code text-lg font-extrabold">0 / 5</div>
+            </div>
+            <div class="p-3 rounded-xl" style="background: var(--accent-soft);">
+              <div class="text-xs font-bold opacity-80">Part 3 (&Delta;T)</div>
+              <div id="sumP3" class="font-mono-code text-lg font-extrabold">0 / 5</div>
+            </div>
+            <div class="p-3 rounded-xl border-2" style="border-color: var(--accent);">
+              <div class="text-xs font-bold opacity-80">Total Score</div>
+              <div id="sumTotal" class="font-mono-code text-xl font-extrabold" style="color: var(--accent);">0 / 15</div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button id="downloadSummaryBtn" type="button" class="btn-accent px-6 py-3.5 text-sm sm:text-base shadow-lg flex items-center gap-2">
+              <span>⬇️</span>
+              <span>Click Here to Download the Summary</span>
+            </button>
+            <button id="newAttemptBtn" type="button" class="px-5 py-3.5 rounded-xl text-sm font-bold border border-current/25 hover:opacity-80 transition">
+              🔄 Start New Attempt
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Hidden High-Res Canvas for PNG Summary Export -->
+  <canvas id="exportCanvas" width="1200" height="900" class="hidden"></canvas>
+
+  <script>
+    /* ============================================================
+       1. APPLICATION STATE & THERMAL ENERGY QUIZ DATA
+       ============================================================ */
+    const DB_KEY = 'lai_thermal_energy_db_v1';
+
+    const QUIZ_PARTS = [
+      {
+        id: 'part1',
+        number: 1,
+        title: 'Part 1: Calculate Heat Energy (Q)',
+        badgeTitle: 'Heat Energy Specialist',
+        formula: 'Q = m · c · (Tf − Ti)',
+        badgeColor: '#0284c7',
+        questions: [
+          {
+            id: 'p1q1',
+            text: 'A 2.5 kg steel rod (c = 450 J/(kg·°C)) is heated from 20°C to 80°C. Calculate the heat energy Q absorbed in Joules (J).',
+            unit: 'J',
+            answer: 67500,
+            solution: 'Q = 2.5 × 450 × (80 − 20) = 67,500 J'
+          },
+          {
+            id: 'p1q2',
+            text: 'How much heat energy (in J) is required to raise the temperature of 4 kg of water (c = 4186 J/(kg·°C)) from 25°C to 75°C?',
+            unit: 'J',
+            answer: 837200,
+            solution: 'Q = 4 × 4186 × (75 − 25) = 837,200 J'
+          },
+          {
+            id: 'p1q3',
+            text: 'An aluminum block (c = 900 J/(kg·°C)) of mass 3.2 kg is heated from 30°C to 90°C. Find the heat energy Q in Joules (J).',
+            unit: 'J',
+            answer: 172800,
+            solution: 'Q = 3.2 × 900 × (90 − 30) = 172,800 J'
+          },
+          {
+            id: 'p1q4',
+            text: 'A 5 kg concrete slab (c = 880 J/(kg·°C)) warms in the sun from 24°C to 35°C. Calculate the thermal energy Q gained in Joules (J).',
+            unit: 'J',
+            answer: 48400,
+            solution: 'Q = 5 × 880 × (35 − 24) = 48,400 J'
+          },
+          {
+            id: 'p1q5',
+            text: 'A 1.5 kg copper pot (c = 385 J/(kg·°C)) is heated from 22°C to 110°C. How much heat energy Q (in J) does it absorb?',
+            unit: 'J',
+            answer: 50820,
+            solution: 'Q = 1.5 × 385 × (110 − 22) = 50,820 J'
+          }
+        ]
+      },
+      {
+        id: 'part2',
+        number: 2,
+        title: 'Part 2: Calculate the Mass (m)',
+        badgeTitle: 'Mass Calculator',
+        formula: 'm = Q / [c · (Tf − Ti)]',
+        badgeColor: '#059669',
+        questions: [
+          {
+            id: 'p2q1',
+            text: 'A steel beam (c = 450 J/(kg·°C)) absorbs 54,000 J of heat as its temperature increases from 20°C to 50°C. What is its mass in kg?',
+            unit: 'kg',
+            answer: 4,
+            solution: 'm = 54,000 / (450 × 30) = 4.00 kg'
+          },
+          {
+            id: 'p2q2',
+            text: 'Water (c = 4186 J/(kg·°C)) gains 251,160 J of thermal energy while warming from 20°C to 40°C. Calculate the mass of the water in kg.',
+            unit: 'kg',
+            answer: 3,
+            solution: 'm = 251,160 / (4186 × 20) = 3.00 kg'
+          },
+          {
+            id: 'p2q3',
+            text: 'An aluminum sheet (c = 900 J/(kg·°C)) absorbs 40,500 J of heat energy when heated from 25°C to 55°C. Find its mass in kg.',
+            unit: 'kg',
+            answer: 1.5,
+            solution: 'm = 40,500 / (900 × 30) = 1.50 kg'
+          },
+          {
+            id: 'p2q4',
+            text: 'A copper wire (c = 385 J/(kg·°C)) absorbs 19,250 J of heat as its temperature rises by 25°C. What is its mass in kg?',
+            unit: 'kg',
+            answer: 2,
+            solution: 'm = 19,250 / (385 × 25) = 2.00 kg'
+          },
+          {
+            id: 'p2q5',
+            text: 'A concrete block (c = 880 J/(kg·°C)) absorbs 66,000 J of heat energy when its temperature rises from 18°C to 48°C. Calculate its mass in kg.',
+            unit: 'kg',
+            answer: 2.5,
+            solution: 'm = 66,000 / (880 × 30) = 2.50 kg'
+          }
+        ]
+      },
+      {
+        id: 'part3',
+        number: 3,
+        title: 'Part 3: Calculate the Change in Temperature (ΔT)',
+        badgeTitle: 'Delta-T Expert',
+        formula: 'ΔT = Q / (m · c)',
+        badgeColor: '#7c3aed',
+        questions: [
+          {
+            id: 'p3q1',
+            text: 'A 2 kg steel rod (c = 450 J/(kg·°C)) absorbs 27,000 J of heat energy. What is its change in temperature ΔT in °C?',
+            unit: '°C',
+            answer: 30,
+            solution: 'ΔT = 27,000 / (2 × 450) = 30.00 °C'
+          },
+          {
+            id: 'p3q2',
+            text: 'If 5 kg of water (c = 4186 J/(kg·°C)) absorbs 418,600 J of thermal energy, calculate the change in temperature ΔT in °C.',
+            unit: '°C',
+            answer: 20,
+            solution: 'ΔT = 418,600 / (5 × 4186) = 20.00 °C'
+          },
+          {
+            id: 'p3q3',
+            text: 'An aluminum pan (c = 900 J/(kg·°C)) with a mass of 1.5 kg receives 33,750 J of heat. Find its temperature change ΔT in °C.',
+            unit: '°C',
+            answer: 25,
+            solution: 'ΔT = 33,750 / (1.5 × 900) = 25.00 °C'
+          },
+          {
+            id: 'p3q4',
+            text: 'A 4 kg copper block (c = 385 J/(kg·°C)) absorbs 23,100 J of heat energy. Calculate ΔT in °C.',
+            unit: '°C',
+            answer: 15,
+            solution: 'ΔT = 23,100 / (4 × 385) = 15.00 °C'
+          },
+          {
+            id: 'p3q5',
+            text: 'A 3 kg concrete brick (c = 880 J/(kg·°C)) gains 39,600 J of thermal energy. What is its change in temperature ΔT in °C?',
+            unit: '°C',
+            answer: 15,
+            solution: 'ΔT = 39,600 / (3 × 880) = 15.00 °C'
+          }
+        ]
+      }
+    ];
+
+    let appState = {
+      studentName: '',
+      studentGrade: 'Grade 10',
+      studentSection: 'Kings',
+      theme: 'morning',
+      selfieDataUrl: null,
+      completedParts: { part1: false, part2: false, part3: false },
+      scores: { part1: 0, part2: 0, part3: 0 },
+      answers: {},
+      results: {},
+      completedTimestamp: null,
+      countedInDb: false
+    };
+
+    /* ============================================================
+       2. WEB AUDIO API SYNTHESIZER (SPEAKER OUTPUT)
+       ============================================================ */
+    let audioCtx = null;
+    let isMuted = false;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = 'sine', volume = 0.14, delay = 0) {
+      if (isMuted) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(volume, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    function playClickSound() { playTone(520, 0.05, 'triangle', 0.06); }
+    function playShutterSound() {
+      playTone(950, 0.04, 'square', 0.08, 0);
+      playTone(620, 0.06, 'triangle', 0.08, 0.05);
+    }
+    function playThemeSound() {
+      playTone(440, 0.08, 'sine', 0.08, 0);
+      playTone(660, 0.12, 'sine', 0.08, 0.06);
+    }
+    function playCorrectSound() {
+      playTone(587.33, 0.12, 'sine', 0.14, 0);
+      playTone(880, 0.22, 'sine', 0.14, 0.1);
+    }
+    function playWrongSound() {
+      playTone(220, 0.18, 'sawtooth', 0.08, 0);
+      playTone(175, 0.24, 'sawtooth', 0.08, 0.14);
+    }
+    function playBadgeFanfare() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => playTone(n, 0.22, 'triangle', 0.14, i * 0.1));
+    }
+    function playMasterFanfare() {
+      [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98].forEach((n, i) => playTone(n, 0.28, 'triangle', 0.16, i * 0.09));
+    }
+
+    /* ============================================================
+       3. TOAST NOTIFICATIONS
+       ============================================================ */
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const div = document.createElement('div');
+      const bg = type === 'success' ? 'bg-emerald-600' : type === 'error' ? 'bg-rose-600' : 'bg-slate-800';
+      div.className = `toast-item ${bg} text-white px-4 py-3 rounded-xl shadow-xl text-sm font-semibold flex items-center gap-2`;
+      div.textContent = message;
+      container.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = '0';
+        div.style.transition = 'opacity 0.3s';
+        setTimeout(() => div.remove(), 300);
+      }, 3400);
+    }
+
+    /* ============================================================
+       4. LOCAL STORAGE ACTIVITY DATABASE
+       ============================================================ */
+    function loadDatabase() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { totalCompletions: 0, history: [] };
+    }
+
+    function recordCompletionInDb() {
+      const db = loadDatabase();
+      db.totalCompletions += 1;
+      const totalScore = appState.scores.part1 + appState.scores.part2 + appState.scores.part3;
+      db.history.push({
+        name: appState.studentName || 'Student',
+        grade: appState.studentGrade,
+        section: appState.studentSection,
+        score: totalScore,
+        passed: totalScore >= 10,
+        master: totalScore === 15,
+        date: new Date().toISOString()
+      });
+      try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) {}
+      updateDbDisplays();
+      return db.totalCompletions;
+    }
+
+    function updateDbDisplays() {
+      const db = loadDatabase();
+      document.getElementById('headerCompletionCount').textContent = db.totalCompletions;
+      document.getElementById('sumCompletions').textContent = db.totalCompletions;
+    }
+
+    /* ============================================================
+       5. ANIMATED 7-THEME BACKGROUND CANVAS
+       ============================================================ */
+    const themeCanvas = document.getElementById('themeCanvas');
+    const tCtx = themeCanvas.getContext('2d');
+    let bgParticles = [];
+    let animTick = 0;
+    let lightningAlpha = 0;
+
+    function resizeThemeCanvas() {
+      themeCanvas.width = window.innerWidth;
+      themeCanvas.height = window.innerHeight;
+      initThemeParticles();
+    }
+
+    function initThemeParticles() {
+      bgParticles = [];
+      const theme = appState.theme;
+      const count = (theme === 'typhoon') ? 140 : (theme === 'rainy') ? 95 : (theme === 'santa' || theme === 'snowman' || theme === 'aurora') ? 75 : 35;
+      for (let i = 0; i < count; i++) {
+        bgParticles.push({
+          x: Math.random() * themeCanvas.width,
+          y: Math.random() * themeCanvas.height,
+          r: Math.random() * 3 + 1.5,
+          vx: (theme === 'typhoon') ? -6 - Math.random() * 4 : (theme === 'rainy') ? -2 : (Math.random() - 0.5) * 1.2,
+          vy: (theme === 'typhoon') ? 14 + Math.random() * 8 : (theme === 'rainy') ? 9 + Math.random() * 5 : 0.8 + Math.random() * 1.8,
+          alpha: Math.random() * 0.6 + 0.3
+        });
+      }
+    }
+
+    function animateThemeBackground() {
+      const w = themeCanvas.width;
+      const h = themeCanvas.height;
+      const theme = appState.theme;
+      animTick += 0.015;
+      tCtx.clearRect(0, 0, w, h);
+
+      if (theme === 'santa') {
+        tCtx.fillStyle = 'rgba(255,255,255,0.85)';
+        bgParticles.forEach(p => {
+          tCtx.beginPath();
+          tCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          tCtx.fill();
+          p.x += Math.sin(animTick + p.y * 0.01) * 0.6;
+          p.y += p.vy;
+          if (p.y > h) { p.y = -5; p.x = Math.random() * w; }
+        });
+        const sleighX = ((animTick * 70) % (w + 260)) - 130;
+        const sleighY = 85 + Math.sin(animTick * 2.2) * 16;
+        tCtx.save();
+        tCtx.translate(sleighX, sleighY);
+        tCtx.fillStyle = '#dc2626';
+        tCtx.beginPath(); tCtx.roundRect(-55, 0, 52, 20, 6); tCtx.fill();
+        tCtx.strokeStyle = '#facc15'; tCtx.lineWidth = 3;
+        tCtx.beginPath(); tCtx.moveTo(-60, 24); tCtx.lineTo(4, 24); tCtx.stroke();
+        tCtx.fillStyle = '#ef4444';
+        tCtx.beginPath(); tCtx.arc(-32, -6, 10, Math.PI, 0); tCtx.fill();
+        tCtx.strokeStyle = 'rgba(250, 204, 21, 0.7)'; tCtx.lineWidth = 1.5;
+        tCtx.beginPath(); tCtx.moveTo(-4, 8); tCtx.lineTo(36, 4); tCtx.stroke();
+        tCtx.fillStyle = '#92400e';
+        tCtx.beginPath(); tCtx.ellipse(46, 8, 15, 9, 0, 0, Math.PI * 2); tCtx.fill();
+        tCtx.beginPath(); tCtx.arc(60, 0, 7, 0, Math.PI * 2); tCtx.fill();
+        tCtx.fillStyle = '#ff1e1e'; tCtx.shadowColor = '#ff1e1e'; tCtx.shadowBlur = 14;
+        tCtx.beginPath(); tCtx.arc(68, 0, 3.5, 0, Math.PI * 2); tCtx.fill();
+        tCtx.restore();
+
+      } else if (theme === 'snowman') {
+        tCtx.fillStyle = 'rgba(255,255,255,0.9)';
+        bgParticles.forEach(p => {
+          tCtx.beginPath(); tCtx.arc(p.x, p.y, p.r * 1.1, 0, Math.PI * 2); tCtx.fill();
+          p.x += Math.sin(animTick + p.r) * 0.5;
+          p.y += p.vy * 0.85;
+          if (p.y > h) { p.y = -5; p.x = Math.random() * w; }
+        });
+        const sx = w - 95, sy = h - 40;
+        tCtx.save();
+        tCtx.fillStyle = 'rgba(255,255,255,0.92)';
+        tCtx.beginPath(); tCtx.arc(sx, sy, 38, 0, Math.PI * 2); tCtx.fill();
+        tCtx.beginPath(); tCtx.arc(sx, sy - 48, 26, 0, Math.PI * 2); tCtx.fill();
+        tCtx.beginPath(); tCtx.arc(sx, sy - 84, 18, 0, Math.PI * 2); tCtx.fill();
+        tCtx.fillStyle = '#ef4444'; tCtx.fillRect(sx - 18, sy - 70, 36, 7);
+        tCtx.fillStyle = '#f97316';
+        tCtx.beginPath(); tCtx.moveTo(sx, sy - 84); tCtx.lineTo(sx + 16, sy - 81); tCtx.lineTo(sx, sy - 78); tCtx.fill();
+        tCtx.fillStyle = '#1e293b';
+        tCtx.fillRect(sx - 18, sy - 103, 36, 5);
+        tCtx.fillRect(sx - 12, sy - 122, 24, 20);
+        tCtx.restore();
+
+      } else if (theme === 'aurora') {
+        for (let b = 0; b < 3; b++) {
+          tCtx.beginPath();
+          tCtx.moveTo(0, h * 0.25 + b * 45);
+          for (let x = 0; x <= w; x += 30) {
+            tCtx.lineTo(x, h * 0.22 + b * 42 + Math.sin(x * 0.005 + animTick + b) * 38);
+          }
+          tCtx.lineTo(w, 0); tCtx.lineTo(0, 0); tCtx.closePath();
+          const grad = tCtx.createLinearGradient(0, 0, 0, h * 0.45);
+          grad.addColorStop(0, 'rgba(16, 185, 129, 0.02)');
+          grad.addColorStop(0.5, b % 2 === 0 ? 'rgba(52, 211, 153, 0.16)' : 'rgba(167, 139, 250, 0.14)');
+          grad.addColorStop(1, 'rgba(16, 185, 129, 0)');
+          tCtx.fillStyle = grad;
+          tCtx.fill();
+        }
+        bgParticles.forEach(p => {
+          tCtx.fillStyle = `rgba(255,255,255,${0.3 + Math.abs(Math.sin(animTick * 2 + p.x)) * 0.6})`;
+          tCtx.beginPath(); tCtx.arc(p.x, p.y * 0.65, p.r * 0.6, 0, Math.PI * 2); tCtx.fill();
+        });
+        tCtx.fillStyle = 'rgba(127, 29, 29, 0.75)'; tCtx.fillRect(36, h - 105, 58, 105);
+        tCtx.fillStyle = 'rgba(255, 255, 255, 0.7)'; tCtx.fillRect(30, h - 112, 70, 10);
+        for (let s = 0; s < 4; s++) {
+          const sy = h - 125 - ((animTick * 28 + s * 32) % 120);
+          const sx = 65 + Math.sin(animTick + s) * 14;
+          tCtx.fillStyle = `rgba(226, 232, 240, ${0.22 * (1 - (h - 125 - sy) / 120)})`;
+          tCtx.beginPath(); tCtx.arc(sx, sy, 12 + s * 4, 0, Math.PI * 2); tCtx.fill();
+        }
+
+      } else if (theme === 'rainy' || theme === 'typhoon') {
+        tCtx.strokeStyle = theme === 'typhoon' ? 'rgba(199, 210, 254, 0.45)' : 'rgba(153, 246, 228, 0.4)';
+        tCtx.lineWidth = theme === 'typhoon' ? 2 : 1.3;
+        bgParticles.forEach(p => {
+          tCtx.beginPath(); tCtx.moveTo(p.x, p.y); tCtx.lineTo(p.x + p.vx * 1.8, p.y + p.vy * 1.8); tCtx.stroke();
+          p.x += p.vx; p.y += p.vy;
+          if (p.y > h) { p.y = -15; p.x = Math.random() * (w + 150); }
+          if (p.x < -20) p.x = w + 20;
+        });
+        if (theme === 'typhoon') {
+          if (Math.random() < 0.004) lightningAlpha = 0.35;
+          if (lightningAlpha > 0.01) {
+            tCtx.fillStyle = `rgba(255, 255, 255, ${lightningAlpha})`;
+            tCtx.fillRect(0, 0, w, h);
+            lightningAlpha *= 0.86;
+          }
+        }
+
+      } else if (theme === 'dry') {
+        const grad = tCtx.createRadialGradient(w * 0.85, 80, 20, w * 0.85, 80, 320);
+        grad.addColorStop(0, 'rgba(254, 240, 138, 0.55)');
+        grad.addColorStop(1, 'rgba(251, 146, 60, 0)');
+        tCtx.fillStyle = grad;
+        tCtx.fillRect(0, 0, w, h);
+        bgParticles.forEach(p => {
+          tCtx.fillStyle = `rgba(255, 237, 213, ${p.alpha * 0.5})`;
+          tCtx.beginPath(); tCtx.arc(p.x, p.y, p.r * 1.3, 0, Math.PI * 2); tCtx.fill();
+          p.y -= p.vy * 0.45;
+          p.x += Math.sin(animTick * 2 + p.y * 0.02) * 0.8;
+          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+        });
+
+      } else if (theme === 'morning') {
+        const sunX = w * 0.86, sunY = 95;
+        tCtx.save();
+        tCtx.translate(sunX, sunY);
+        tCtx.rotate(animTick * 0.25);
+        for (let i = 0; i < 12; i++) {
+          tCtx.rotate(Math.PI / 6);
+          tCtx.fillStyle = 'rgba(254, 240, 138, 0.22)';
+          tCtx.beginPath(); tCtx.moveTo(-10, 0); tCtx.lineTo(10, 0); tCtx.lineTo(0, 180); tCtx.closePath(); tCtx.fill();
+        }
+        tCtx.restore();
+        tCtx.fillStyle = 'rgba(254, 240, 138, 0.85)';
+        tCtx.beginPath(); tCtx.arc(sunX, sunY, 42, 0, Math.PI * 2); tCtx.fill();
+        tCtx.fillStyle = 'rgba(255,255,255,0.45)';
+        for (let c = 0; c < 3; c++) {
+          const cx = ((animTick * 18 + c * 360) % (w + 220)) - 110;
+          const cy = 90 + c * 55;
+          tCtx.beginPath();
+          tCtx.arc(cx, cy, 26, 0, Math.PI * 2);
+          tCtx.arc(cx + 25, cy - 8, 32, 0, Math.PI * 2);
+          tCtx.arc(cx + 52, cy, 24, 0, Math.PI * 2);
+          tCtx.fill();
+        }
+      }
+
+      requestAnimationFrame(animateThemeBackground);
+    }
+
+    /* ============================================================
+       6. INTERACTIVE THERMAL ENERGY SIMULATION (PARTICLES + THERMOMETER)
+       ============================================================ */
+    const SUBSTANCES = {
+      water:    { name: 'Water',    c: 4186, color: '#0ea5e9', isLiquid: true },
+      aluminum: { name: 'Aluminum', c: 900,  color: '#94a3b8', isLiquid: false },
+      concrete: { name: 'Concrete', c: 880,  color: '#78716c', isLiquid: false },
+      steel:    { name: 'Steel',    c: 450,  color: '#64748b', isLiquid: false },
+      copper:   { name: 'Copper',   c: 385,  color: '#d97706', isLiquid: false }
+    };
+
+    const simCanvas = document.getElementById('simCanvas');
+    const simCtx = simCanvas.getContext('2d');
+    let simParticles = [];
+    let simState = { sub: 'water', m: 2.5, ti: 20, tf: 80, dT: 60, Q: 627900 };
+
+    for (let i = 0; i < 28; i++) {
+      simParticles.push({
+        bx: 195 + (i % 7) * 28,
+        by: 82 + Math.floor(i / 7) * 24,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+
+    function updateSimulationData() {
+      const subKey = document.getElementById('simSubstance').value;
+      const sub = SUBSTANCES[subKey];
+      const m = parseFloat(document.getElementById('simMass').value) || 2.5;
+      const ti = parseFloat(document.getElementById('simTi').value) || 0;
+      const tf = parseFloat(document.getElementById('simTf').value) || 0;
+
+      document.getElementById('simMassVal').textContent = m.toFixed(1);
+      document.getElementById('simTiVal').textContent = ti;
+      document.getElementById('simTfVal').textContent = tf;
+      document.getElementById('simMassNum').value = m;
+      document.getElementById('simTiNum').value = ti;
+      document.getElementById('simTfNum').value = tf;
+
+      const dT = tf - ti;
+      const Q = m * sub.c * dT;
+      simState = { sub: subKey, m, ti, tf, dT, Q };
+
+      document.getElementById('simOutDT').textContent = `${dT >= 0 ? '+' : ''}${dT.toFixed(1)} °C`;
+      document.getElementById('simOutQJ').textContent = `${Q >= 0 ? '+' : ''}${Math.round(Q).toLocaleString()} J`;
+      document.getElementById('simOutQkJ').textContent = `${Q >= 0 ? '+' : ''}${(Q / 1000).toFixed(2)} kJ`;
+      document.getElementById('simOutMode').textContent = dT > 0 ? '🔥 Heating (Absorbs Q)' : dT < 0 ? '❄️ Cooling (Releases Q)' : '⚖️ Equilibrium';
+    }
+
+    function animateThermalLab() {
+      const W = simCanvas.width;
+      const H = simCanvas.height;
+      const sub = SUBSTANCES[simState.sub];
+      const t = performance.now() * 0.001;
+
+      simCtx.clearRect(0, 0, W, H);
+      simCtx.fillStyle = '#0f172a';
+      simCtx.fillRect(0, 0, W, H);
+
+      // Header text inside lab
+      simCtx.fillStyle = '#cbd5e1';
+      simCtx.font = '700 14px "Plus Jakarta Sans", sans-serif';
+      simCtx.fillText(`${sub.name} (c = ${sub.c} J/kg·°C)  |  m = ${simState.m} kg`, 22, 28);
+
+      // Lab stand
+      simCtx.strokeStyle = '#64748b';
+      simCtx.lineWidth = 4;
+      simCtx.beginPath();
+      simCtx.moveTo(155, 185);
+      simCtx.lineTo(415, 185);
+      simCtx.stroke();
+
+      // Burner Flame (when heating) or Ice Crystals (when cooling)
+      if (simState.dT > 0) {
+        for (let f = 0; f < 3; f++) {
+          const fx = 240 + f * 45;
+          const fh = 26 + Math.sin(t * 14 + f) * 7;
+          simCtx.fillStyle = '#f97316';
+          simCtx.beginPath();
+          simCtx.moveTo(fx - 12, 235);
+          simCtx.quadraticCurveTo(fx, 235 - fh * 1.4, fx + 12, 235);
+          simCtx.fill();
+          simCtx.fillStyle = '#fef08a';
+          simCtx.beginPath();
+          simCtx.moveTo(fx - 6, 235);
+          simCtx.quadraticCurveTo(fx, 235 - fh * 0.9, fx + 6, 235);
+          simCtx.fill();
+        }
+        simCtx.fillStyle = '#94a3b8';
+        simCtx.fillRect(215, 235, 140, 12);
+      } else if (simState.dT < 0) {
+        // Ice cubes under the block
+        for (let ic = 0; ic < 4; ic++) {
+          const ix = 210 + ic * 38;
+          simCtx.fillStyle = 'rgba(125, 211, 252, 0.85)';
+          simCtx.strokeStyle = '#e0f2fe';
+          simCtx.lineWidth = 2;
+          simCtx.beginPath();
+          simCtx.roundRect(ix, 200, 28, 28, 5);
+          simCtx.fill();
+          simCtx.stroke();
+        }
+      }
+
+      // Substance Block or Water Beaker
+      const heatRatio = Math.max(0, Math.min(1, simState.tf / 150));
+      if (sub.isLiquid) {
+        // Water Beaker
+        simCtx.fillStyle = `rgba(${Math.round(14 + heatRatio * 120)}, ${Math.round(165 - heatRatio * 45)}, 233, 0.72)`;
+        simCtx.beginPath();
+        simCtx.roundRect(175, 65, 220, 118, 8);
+        simCtx.fill();
+        simCtx.strokeStyle = '#e2e8f0';
+        simCtx.lineWidth = 3;
+        simCtx.strokeRect(175, 55, 220, 128);
+      } else {
+        // Solid Metal / Concrete Block
+        simCtx.fillStyle = sub.color;
+        simCtx.beginPath();
+        simCtx.roundRect(175, 65, 220, 118, 10);
+        simCtx.fill();
+        // Thermal glow tint
+        simCtx.fillStyle = `rgba(239, 68, 68, ${heatRatio * 0.35})`;
+        simCtx.beginPath();
+        simCtx.roundRect(175, 65, 220, 118, 10);
+        simCtx.fill();
+        simCtx.strokeStyle = '#cbd5e1';
+        simCtx.lineWidth = 2;
+        simCtx.stroke();
+      }
+
+      // Vibrating Particles (amplitude & speed scale with Tf)
+      const vibAmp = 1.2 + heatRatio * 5.5;
+      const vibSpeed = 5 + heatRatio * 22;
+      simParticles.forEach(p => {
+        const px = p.bx + Math.sin(t * vibSpeed + p.phase) * vibAmp;
+        const py = p.by + Math.cos(t * vibSpeed * 1.1 + p.phase) * vibAmp;
+        simCtx.fillStyle = heatRatio > 0.6 ? '#fef08a' : '#e0f2fe';
+        simCtx.beginPath();
+        simCtx.arc(px, py, 4.5, 0, Math.PI * 2);
+        simCtx.fill();
+      });
+
+      // Dynamic Thermometer on Right Side
+      const tx = 515;
+      simCtx.fillStyle = '#1e293b';
+      simCtx.strokeStyle = '#94a3b8';
+      simCtx.lineWidth = 3;
+      simCtx.beginPath();
+      simCtx.roundRect(tx - 10, 42, 20, 150, 10);
+      simCtx.fill();
+      simCtx.stroke();
+
+      // Bulb
+      simCtx.fillStyle = '#ef4444';
+      simCtx.beginPath();
+      simCtx.arc(tx, 202, 18, 0, Math.PI * 2);
+      simCtx.fill();
+
+      // Mercury column
+      const mercHeight = Math.max(8, (simState.tf / 150) * 136);
+      simCtx.fillStyle = '#ef4444';
+      simCtx.beginPath();
+      simCtx.roundRect(tx - 5, 190 - mercHeight, 10, mercHeight + 6, 4);
+      simCtx.fill();
+
+      // Thermometer Readout
+      simCtx.fillStyle = '#ffffff';
+      simCtx.font = '800 16px "JetBrains Mono", monospace';
+      simCtx.fillText(`${simState.tf}°C`, tx + 26, 125);
+      simCtx.fillStyle = '#94a3b8';
+      simCtx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+      simCtx.fillText(`Ti: ${simState.ti}°C`, tx + 26, 145);
+
+      requestAnimationFrame(animateThermalLab);
+    }
+
+    /* ============================================================
+       7. INTERACTIVE SCRATCHPAD (PEN / STYLUS / TOUCH / MOUSE)
+       ============================================================ */
+    const scratchCanvas = document.getElementById('scratchpadCanvas');
+    const sCtx = scratchCanvas.getContext('2d');
+    let isDrawing = false;
+    let penColor = '#0f172a';
+    let isEraser = false;
+    let scratchHistory = [];
+
+    function resizeScratchpad() {
+      const rect = scratchCanvas.parentElement.getBoundingClientRect();
+      if (rect.width === 0) return;
+      const imgData = scratchCanvas.width > 0 ? sCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height) : null;
+      scratchCanvas.width = rect.width;
+      scratchCanvas.height = rect.height;
+      if (imgData) sCtx.putImageData(imgData, 0, 0);
+    }
+
+    function getPointerPos(e) {
+      const rect = scratchCanvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    scratchCanvas.addEventListener('pointerdown', (e) => {
+      isDrawing = true;
+      scratchHistory.push(scratchCanvas.toDataURL());
+      if (scratchHistory.length > 20) scratchHistory.shift();
+      const pos = getPointerPos(e);
+      const thickness = parseInt(document.getElementById('penThickness').value, 10) || 3;
+      sCtx.beginPath();
+      sCtx.moveTo(pos.x, pos.y);
+      sCtx.strokeStyle = isEraser ? '#ffffff' : penColor;
+      sCtx.lineWidth = isEraser ? thickness * 4 : thickness;
+      sCtx.lineCap = 'round';
+      sCtx.lineJoin = 'round';
+    });
+
+    scratchCanvas.addEventListener('pointermove', (e) => {
+      if (!isDrawing) return;
+      const pos = getPointerPos(e);
+      sCtx.lineTo(pos.x, pos.y);
+      sCtx.stroke();
+    });
+
+    window.addEventListener('pointerup', () => { isDrawing = false; });
+
+    /* ============================================================
+       8. SELFIE CAPTURE (WEBCAM + UPLOAD FALLBACK)
+       ============================================================ */
+    let mediaStream = null;
+
+    async function startCamera() {
+      playClickSound();
+      try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast('Camera not supported on this browser. Please use Upload Photo.', 'error');
+          return;
+        }
+        mediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+        const video = document.getElementById('cameraVideo');
+        video.srcObject = mediaStream;
+        video.classList.remove('hidden');
+        document.getElementById('selfiePlaceholder').classList.add('hidden');
+        document.getElementById('selfiePreview').classList.add('hidden');
+        document.getElementById('startCameraBtn').classList.add('hidden');
+        document.getElementById('captureSelfieBtn').classList.remove('hidden');
+        document.getElementById('retakeSelfieBtn').classList.add('hidden');
+      } catch (err) {
+        showToast('Unable to access camera. You can upload a photo instead.', 'error');
+      }
+    }
+
+    function stopCamera() {
+      if (mediaStream) {
+        mediaStream.getTracks().forEach(t => t.stop());
+        mediaStream = null;
+      }
+    }
+
+    function captureSelfie() {
+      playShutterSound();
+      const video = document.getElementById('cameraVideo');
+      const canvas = document.getElementById('selfieCanvas');
+      canvas.width = video.videoWidth || 480;
+      canvas.height = video.videoHeight || 360;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      appState.selfieDataUrl = canvas.toDataURL('image/png');
+      stopCamera();
+      renderSelfiePreview();
+      showToast('Selfie captured!', 'success');
+    }
+
+    function renderSelfiePreview() {
+      const img = document.getElementById('selfiePreview');
+      const video = document.getElementById('cameraVideo');
+      const placeholder = document.getElementById('selfiePlaceholder');
+      video.classList.add('hidden');
+      document.getElementById('captureSelfieBtn').classList.add('hidden');
+
+      if (appState.selfieDataUrl) {
+        img.src = appState.selfieDataUrl;
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+        document.getElementById('startCameraBtn').classList.add('hidden');
+        document.getElementById('retakeSelfieBtn').classList.remove('hidden');
+      } else {
+        img.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+        document.getElementById('startCameraBtn').classList.remove('hidden');
+        document.getElementById('retakeSelfieBtn').classList.add('hidden');
+      }
+      if (isAllPartsCompleted()) renderSummary();
+    }
+
+    /* ============================================================
+       9. RENDER & GRADE THREE-PART ACTIVITY
+       ============================================================ */
+    function renderQuizParts() {
+      const container = document.getElementById('quizPartsContainer');
+      container.innerHTML = '';
+
+      QUIZ_PARTS.forEach((part) => {
+        const isDone = appState.completedParts[part.id];
+        const card = document.createElement('div');
+        card.className = 'glass-card p-5 sm:p-6';
+        card.id = `card-${part.id}`;
+
+        let questionsHtml = '';
+        part.questions.forEach((q, idx) => {
+          const savedVal = appState.answers[q.id] ?? '';
+          const res = appState.results[q.id];
+          let feedbackHtml = '';
+          if (isDone) {
+            if (res) {
+              feedbackHtml = `<div class="mt-2 text-xs font-bold text-emerald-600 dark:text-emerald-400">✅ Correct! (${q.solution})</div>`;
+            } else {
+              feedbackHtml = `<div class="mt-2 text-xs font-bold text-rose-600 dark:text-rose-400">❌ Incorrect. Expected: ${q.answer} ${q.unit} — ${q.solution}</div>`;
+            }
+          }
+
+          questionsHtml += `
+            <div class="p-4 rounded-xl border border-current/15 bg-black/[0.02]">
+              <div class="text-sm sm:text-base font-semibold mb-2.5">
+                <span class="font-extrabold mr-1" style="color: var(--accent);">${idx + 1}.</span> ${q.text}
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <input
+                  type="number"
+                  step="any"
+                  id="input-${q.id}"
+                  data-qid="${q.id}"
+                  value="${savedVal}"
+                  ${isDone ? 'disabled' : ''}
+                  placeholder="Enter answer"
+                  class="themed-input w-44 px-3.5 py-2.5 text-sm sm:text-base font-mono-code font-bold"
+                />
+                <span class="text-sm font-mono-code font-bold opacity-80">${q.unit}</span>
+              </div>
+              ${feedbackHtml}
+            </div>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-lg font-extrabold">${part.title}</h3>
+              <div class="text-xs font-mono-code text-muted-theme">Formula: ${part.formula}</div>
+            </div>
+            <div class="text-sm font-extrabold px-3 py-1 rounded-full" style="background: var(--accent-soft); color: var(--accent);">
+              ${isDone ? `Score: ${appState.scores[part.id]} / 5` : '5 Points'}
+            </div>
+          </div>
+          <div class="space-y-3">${questionsHtml}</div>
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs text-muted-theme">
+              ${isDone ? '🔒 This part is submitted and locked.' : 'Answers can be rounded to 2 decimal places (±0.05 tolerance).'}
+            </div>
+            <button
+              type="button"
+              onclick="submitPart('${part.id}')"
+              ${isDone ? 'disabled' : ''}
+              class="btn-accent px-5 py-2.5 text-sm"
+            >
+              ${isDone ? '✅ Part Completed' : `Submit Part ${part.number}`}
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      updateProgressUI();
+    }
+
+    function submitPart(partId) {
+      const nameVal = document.getElementById('studentName').value.trim();
+      if (!nameVal) {
+        showToast('Please enter your Student Name before submitting.', 'error');
+        document.getElementById('studentName').focus();
+        playWrongSound();
+        return;
+      }
+      appState.studentName = nameVal;
+
+      const part = QUIZ_PARTS.find(p => p.id === partId);
+      if (!part || appState.completedParts[partId]) return;
+
+      for (const q of part.questions) {
+        const el = document.getElementById(`input-${q.id}`);
+        if (!el || el.value.trim() === '' || isNaN(parseFloat(el.value))) {
+          showToast(`Please enter a valid number for all 5 questions in Part ${part.number}.`, 'error');
+          el && el.focus();
+          playWrongSound();
+          return;
+        }
+      }
+
+      let partScore = 0;
+      part.questions.forEach(q => {
+        const valStr = document.getElementById(`input-${q.id}`).value.trim();
+        const num = parseFloat(valStr);
+        appState.answers[q.id] = valStr;
+        const isCorrect = Math.abs(num - q.answer) <= 0.05;
+        appState.results[q.id] = isCorrect;
+        if (isCorrect) partScore++;
+      });
+
+      appState.scores[partId] = partScore;
+      appState.completedParts[partId] = true;
+
+      if (partScore === 5) {
+        playBadgeFanfare();
+        showToast(`Awesome! Part ${part.number} completed with 5/5! "${part.badgeTitle}" badge unlocked!`, 'success');
+      } else if (partScore >= 3) {
+        playCorrectSound();
+        showToast(`Part ${part.number} submitted! Score: ${partScore}/5. Badge unlocked!`, 'success');
+      } else {
+        playWrongSound();
+        showToast(`Part ${part.number} submitted. Score: ${partScore}/5. Review the solutions above.`, 'info');
+      }
+
+      renderQuizParts();
+      renderBadges();
+
+      if (isAllPartsCompleted()) {
+        if (!appState.completedTimestamp) {
+          appState.completedTimestamp = new Date().toLocaleString();
+        }
+        if (!appState.countedInDb) {
+          recordCompletionInDb();
+          appState.countedInDb = true;
+        }
+        const total = appState.scores.part1 + appState.scores.part2 + appState.scores.part3;
+        if (total === 15) {
+          setTimeout(() => playMasterFanfare(), 350);
+          showToast('🏆 CONGRATULATIONS! You earned the golden MASTER BADGE (15/15)!', 'success');
+        }
+        renderSummary();
+        document.getElementById('summarySection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function isAnyPartCompleted() {
+      return appState.completedParts.part1 || appState.completedParts.part2 || appState.completedParts.part3;
+    }
+
+    function isAllPartsCompleted() {
+      return appState.completedParts.part1 && appState.completedParts.part2 && appState.completedParts.part3;
+    }
+
+    function updateProgressUI() {
+      const total = appState.scores.part1 + appState.scores.part2 + appState.scores.part3;
+      document.getElementById('liveScoreDisplay').textContent = `${total} / 15`;
+
+      document.getElementById('pillPart1').textContent = `Part 1: ${appState.completedParts.part1 ? appState.scores.part1 : '—'}/5`;
+      document.getElementById('pillPart2').textContent = `Part 2: ${appState.completedParts.part2 ? appState.scores.part2 : '—'}/5`;
+      document.getElementById('pillPart3').textContent = `Part 3: ${appState.completedParts.part3 ? appState.scores.part3 : '—'}/5`;
+
+      const saveBtn = document.getElementById('saveProgressBtn');
+      const saveHint = document.getElementById('saveStatusHint');
+      if (isAnyPartCompleted()) {
+        saveBtn.disabled = false;
+        saveHint.textContent = '🔓 Progress saving unlocked! You can save your completed parts.';
+      } else {
+        saveBtn.disabled = true;
+        saveHint.textContent = '🔒 Save Progress unlocks after completing Part 1, 2, or 3.';
+      }
+    }
+
+    /* ============================================================
+       10. PERSONALIZED SVG BADGES & GOLDEN MASTER SEAL
+       ============================================================ */
+    function escapeXml(str) {
+      return String(str || 'Student').replace(/[<>&'"]/g, c => ({
+        '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;'
+      }[c]));
+    }
+
+    function createPartBadgeSVG(title, scoreLabel, color, studentName) {
+      const safeName = escapeXml(studentName || 'Student');
+      const gradId = 'g-' + title.replace(/\W/g, '');
+      return `
+        <svg viewBox="0 0 240 260" class="w-full max-w-[200px] mx-auto drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${color}" />
+              <stop offset="100%" stop-color="#0f172a" />
+            </linearGradient>
+          </defs>
+          <path d="M120 12 L216 52 L202 172 L120 244 L38 172 L24 52 Z" fill="url(#${gradId})" stroke="#facc15" stroke-width="5"/>
+          <circle cx="120" cy="86" r="32" fill="rgba(255,255,255,0.16)" stroke="#fde047" stroke-width="2.5"/>
+          <text x="120" y="95" text-anchor="middle" fill="#fde047" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="22">${scoreLabel}</text>
+          <text x="120" y="144" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13">${escapeXml(title)}</text>
+          <text x="120" y="168" text-anchor="middle" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="10">AWARDED TO</text>
+          <text x="120" y="192" text-anchor="middle" fill="#fef08a" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="14">${safeName.slice(0, 20)}</text>
+        </svg>
+      `;
+    }
+
+    function createMasterSealSVG() {
+      return `
+        <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="54" fill="#f59e0b" stroke="#fef08a" stroke-width="5"/>
+          <circle cx="60" cy="60" r="44" fill="#b45309" stroke="#fde047" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="60" y="46" text-anchor="middle" fill="#fef08a" font-size="20">★</text>
+          <text x="60" y="68" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="900" font-size="16">MASTER</text>
+          <text x="60" y="84" text-anchor="middle" fill="#fde047" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="10">15 / 15</text>
+        </svg>
+      `;
+    }
+
+    function renderBadges() {
+      const section = document.getElementById('badgesSection');
+      const grid = document.getElementById('badgesGrid');
+      grid.innerHTML = '';
+
+      if (!isAnyPartCompleted()) {
+        section.classList.add('hidden');
+        return;
+      }
+      section.classList.remove('hidden');
+
+      QUIZ_PARTS.forEach(part => {
+        if (appState.completedParts[part.id]) {
+          const card = document.createElement('div');
+          card.className = 'p-3 rounded-2xl border border-current/15 flex flex-col items-center text-center';
+          card.innerHTML = createPartBadgeSVG(part.badgeTitle, `${appState.scores[part.id]}/5`, part.badgeColor, appState.studentName);
+          grid.appendChild(card);
+        }
+      });
+
+      const total = appState.scores.part1 + appState.scores.part2 + appState.scores.part3;
+      if (isAllPartsCompleted() && total === 15) {
+        const masterCard = document.createElement('div');
+        masterCard.className = 'p-3 rounded-2xl border-2 border-amber-400 bg-amber-500/10 flex flex-col items-center text-center';
+        masterCard.innerHTML = createPartBadgeSVG('MASTER', '15/15', '#d97706', appState.studentName);
+        grid.appendChild(masterCard);
+      }
+    }
+
+    /* ============================================================
+       11. SUMMARY RENDERING & HIGH-RES PNG DOWNLOAD
+       ============================================================ */
+    function renderSummary() {
+      const section = document.getElementById('summarySection');
+      if (!isAllPartsCompleted()) {
+        section.classList.add('hidden');
+        return;
+      }
+      section.classList.remove('hidden');
+
+      const total = appState.scores.part1 + appState.scores.part2 + appState.scores.part3;
+      const passed = total >= 10;
+      const isMaster = total === 15;
+
+      const passBadge = document.getElementById('summaryPassBadge');
+      if (passed) {
+        passBadge.textContent = '✅ PASSED';
+        passBadge.className = 'px-4 py-2 rounded-full text-sm font-extrabold tracking-wide bg-emerald-600 text-white shadow';
+      } else {
+        passBadge.textContent = '❌ NOT PASSED (Needs ≥ 10/15)';
+        passBadge.className = 'px-4 py-2 rounded-full text-sm font-extrabold tracking-wide bg-rose-600 text-white shadow';
+      }
+
+      document.getElementById('sumName').textContent = appState.studentName || 'Student';
+      document.getElementById('sumGradeSection').textContent = `${appState.studentGrade} — ${appState.studentSection}`;
+      document.getElementById('sumDate').textContent = appState.completedTimestamp || new Date().toLocaleString();
+      updateDbDisplays();
+
+      document.getElementById('sumP1').textContent = `${appState.scores.part1} / 5`;
+      document.getElementById('sumP2').textContent = `${appState.scores.part2} / 5`;
+      document.getElementById('sumP3').textContent = `${appState.scores.part3} / 5`;
+      document.getElementById('sumTotal').textContent = `${total} / 15`;
+
+      const img = document.getElementById('summarySelfieImg');
+      const fallback = document.getElementById('summarySelfieFallback');
+      if (appState.selfieDataUrl) {
+        img.src = appState.selfieDataUrl;
+        img.classList.remove('hidden');
+        fallback.classList.add('hidden');
+      } else {
+        img.classList.add('hidden');
+        fallback.classList.remove('hidden');
+      }
+
+      const masterOverlay = document.getElementById('summaryMasterOverlay');
+      const masterCaption = document.getElementById('summaryMasterCaption');
+      if (isMaster) {
+        masterOverlay.innerHTML = createMasterSealSVG();
+        masterOverlay.classList.remove('hidden');
+        masterCaption.classList.remove('hidden');
+      } else {
+        masterOverlay.classList.add('hidden');
+        masterCaption.classList.add('hidden');
+      }
+    }
+
+    function downloadSummaryPNG() {
+      playClickSound();
+      const canvas = document.getElementById('exportCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+      const total = appState.scores.part1 + appState.scores.part2 + appState.scores.part3;
+      const passed = total >= 10;
+      const isMaster = total === 15;
+      const db = loadDatabase();
+
+      // Background
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, '#0f172a');
+      bgGrad.addColorStop(1, '#1e293b');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Frame
+      ctx.strokeStyle = isMaster ? '#facc15' : '#38bdf8';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(20, 20, W - 40, H - 40);
+
+      // Header
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('LIFE ACADEMY INTERNATIONAL • IGCSE PHYSICS • THERMAL ENERGY (Q = mcΔT)', 60, 76);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 40px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Thermal Energy — Completion Summary', 60, 128);
+
+      // Pass/Fail Pill
+      ctx.fillStyle = passed ? '#059669' : '#e11d48';
+      ctx.beginPath();
+      ctx.roundRect(W - 310, 82, 250, 50, 25);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(passed ? 'PASSED' : 'NOT PASSED', W - 185, 115);
+      ctx.textAlign = 'left';
+
+      // Student Details Box
+      ctx.fillStyle = 'rgba(255,255,255,0.06)';
+      ctx.beginPath();
+      ctx.roundRect(60, 165, 720, 210, 18);
+      ctx.fill();
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('STUDENT NAME', 90, 205);
+      ctx.fillText('GRADE & SECTION', 440, 205);
+      ctx.fillText('DATE COMPLETED', 90, 295);
+      ctx.fillText('TOTAL ACTIVITY COMPLETIONS', 440, 295);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 26px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText((appState.studentName || 'Student').slice(0, 24), 90, 240);
+      ctx.fillText(`${appState.studentGrade} — ${appState.studentSection}`, 440, 240);
+      ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(appState.completedTimestamp || new Date().toLocaleString(), 90, 330);
+      ctx.fillStyle = '#facc15';
+      ctx.font = '800 26px "JetBrains Mono", monospace';
+      ctx.fillText(`${db.totalCompletions}`, 440, 332);
+
+      // Scores Row
+      const scoreCards = [
+        { label: 'Part 1 (Q)', val: `${appState.scores.part1} / 5` },
+        { label: 'Part 2 (m)', val: `${appState.scores.part2} / 5` },
+        { label: 'Part 3 (ΔT)', val: `${appState.scores.part3} / 5` },
+        { label: 'TOTAL SCORE', val: `${total} / 15`, highlight: true }
+      ];
+      scoreCards.forEach((sc, i) => {
+        const x = 60 + i * 185;
+        ctx.fillStyle = sc.highlight ? 'rgba(56, 189, 248, 0.22)' : 'rgba(255,255,255,0.07)';
+        ctx.beginPath();
+        ctx.roundRect(x, 400, 170, 110, 16);
+        ctx.fill();
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '700 16px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(sc.label, x + 85, 435);
+        ctx.fillStyle = sc.highlight ? '#38bdf8' : '#ffffff';
+        ctx.font = '800 30px "JetBrains Mono", monospace';
+        ctx.fillText(sc.val, x + 85, 482);
+      });
+      ctx.textAlign = 'left';
+
+      // Earned Badges Strip
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('EARNED PERSONALIZED BADGES', 60, 565);
+
+      const badgeItems = [
+        { title: 'Heat Energy Specialist', score: `${appState.scores.part1}/5`, color: '#0284c7' },
+        { title: 'Mass Calculator', score: `${appState.scores.part2}/5`, color: '#059669' },
+        { title: 'Delta-T Expert', score: `${appState.scores.part3}/5`, color: '#7c3aed' }
+      ];
+      if (isMaster) {
+        badgeItems.push({ title: 'MASTER BADGE', score: '15/15', color: '#d97706' });
+      }
+
+      badgeItems.forEach((b, i) => {
+        const bx = 60 + i * 275;
+        ctx.fillStyle = b.color;
+        ctx.beginPath();
+        ctx.roundRect(bx, 588, 255, 210, 18);
+        ctx.fill();
+        ctx.strokeStyle = '#fde047';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#fef08a';
+        ctx.font = '800 34px "JetBrains Mono", monospace';
+        ctx.fillText(b.score, bx + 127, 650);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(b.title, bx + 127, 695);
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        ctx.font = '700 16px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText((appState.studentName || 'Student').slice(0, 22), bx + 127, 740);
+      });
+      ctx.textAlign = 'left';
+
+      const finishDownload = () => {
+        const link = document.createElement('a');
+        const safeFileName = (appState.studentName || 'Student').replace(/[^a-z0-9]/gi, '_');
+        link.download = `Thermal_Energy_Summary_${safeFileName}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('Summary PNG downloaded! Ready to upload.', 'success');
+      };
+
+      const drawMasterStampOnCanvas = () => {
+        if (!isMaster) return;
+        const cx = 1095, cy = 465;
+        ctx.save();
+        ctx.fillStyle = '#f59e0b';
+        ctx.strokeStyle = '#fef08a';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 48, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.font = '900 18px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('★ MASTER', cx, cy + 4);
+        ctx.fillStyle = '#fef08a';
+        ctx.font = '800 13px "JetBrains Mono", monospace';
+        ctx.fillText('15/15', cx, cy + 24);
+        ctx.restore();
+      };
+
+      // Selfie Frame
+      ctx.fillStyle = '#334155';
+      ctx.beginPath();
+      ctx.roundRect(820, 165, 320, 345, 20);
+      ctx.fill();
+      ctx.strokeStyle = isMaster ? '#facc15' : '#38bdf8';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      if (appState.selfieDataUrl) {
+        const img = new Image();
+        img.onload = () => {
+          ctx.save();
+          ctx.beginPath();
+          ctx.roundRect(824, 169, 312, 337, 16);
+          ctx.clip();
+          const scale = Math.max(312 / img.width, 337 / img.height);
+          const sw = img.width * scale;
+          const sh = img.height * scale;
+          ctx.drawImage(img, 824 + (312 - sw) / 2, 169 + (337 - sh) / 2, sw, sh);
+          ctx.restore();
+          drawMasterStampOnCanvas();
+          finishDownload();
+        };
+        img.onerror = () => { drawMasterStampOnCanvas(); finishDownload(); };
+        img.src = appState.selfieDataUrl;
+      } else {
+        ctx.fillStyle = '#94a3b8';
+        ctx.textAlign = 'center';
+        ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('No Selfie Captured', 980, 345);
+        ctx.textAlign = 'left';
+        drawMasterStampOnCanvas();
+        finishDownload();
+      }
+    }
+
+    /* ============================================================
+       12. SAVE & LOAD PROGRESS (.JSON)
+       ============================================================ */
+    function saveProgressFile() {
+      if (!isAnyPartCompleted()) {
+        showToast('Complete at least one part before saving progress.', 'error');
+        return;
+      }
+      playClickSound();
+      appState.studentName = document.getElementById('studentName').value.trim();
+      appState.studentGrade = document.getElementById('studentGrade').value;
+      appState.studentSection = document.getElementById('studentSection').value;
+
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safeName = (appState.studentName || 'Student').replace(/[^a-z0-9]/gi, '_');
+      a.href = url;
+      a.download = `Thermal_Energy_Progress_${safeName}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Progress saved to your device!', 'success');
+    }
+
+    function loadProgressFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const loaded = JSON.parse(e.target.result);
+          if (!loaded || !loaded.completedParts) throw new Error('Invalid file');
+          appState = { ...appState, ...loaded };
+
+          document.getElementById('studentName').value = appState.studentName || '';
+          document.getElementById('studentGrade').value = appState.studentGrade || 'Grade 10';
+          document.getElementById('studentSection').value = appState.studentSection || 'Kings';
+          document.getElementById('themeSelect').value = appState.theme || 'morning';
+          document.body.setAttribute('data-theme', appState.theme || 'morning');
+          initThemeParticles();
+
+          renderSelfiePreview();
+          renderQuizParts();
+          renderBadges();
+          renderSummary();
+          playCorrectSound();
+          showToast('Saved progress loaded! You can continue where you left off.', 'success');
+        } catch (err) {
+          playWrongSound();
+          showToast('Could not load file. Please select a valid progress .json file.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function startNewAttempt() {
+      playClickSound();
+      appState.completedParts = { part1: false, part2: false, part3: false };
+      appState.scores = { part1: 0, part2: 0, part3: 0 };
+      appState.answers = {};
+      appState.results = {};
+      appState.completedTimestamp = null;
+      appState.countedInDb = false;
+
+      document.getElementById('summarySection').classList.add('hidden');
+      renderQuizParts();
+      renderBadges();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('New attempt started! Good luck!', 'info');
+    }
+
+    /* ============================================================
+       13. EVENT LISTENERS & INITIALIZATION
+       ============================================================ */
+    window.addEventListener('DOMContentLoaded', () => {
+      // Theme Selector
+      document.getElementById('themeSelect').addEventListener('change', (e) => {
+        playThemeSound();
+        appState.theme = e.target.value;
+        document.body.setAttribute('data-theme', appState.theme);
+        initThemeParticles();
+      });
+
+      // Audio Mute Toggle
+      document.getElementById('muteBtn').addEventListener('click', () => {
+        isMuted = !isMuted;
+        document.getElementById('muteIcon').textContent = isMuted ? '🔇' : '🔊';
+        document.getElementById('muteLabel').textContent = isMuted ? 'Muted' : 'Sound On';
+        if (!isMuted) playClickSound();
+      });
+
+      // Student Profile sync
+      document.getElementById('studentName').addEventListener('input', (e) => {
+        appState.studentName = e.target.value;
+        if (isAnyPartCompleted()) renderBadges();
+        if (isAllPartsCompleted()) renderSummary();
+      });
+      document.getElementById('studentGrade').addEventListener('change', (e) => { appState.studentGrade = e.target.value; });
+      document.getElementById('studentSection').addEventListener('change', (e) => { appState.studentSection = e.target.value; });
+
+      // Selfie Controls
+      document.getElementById('startCameraBtn').addEventListener('click', startCamera);
+      document.getElementById('captureSelfieBtn').addEventListener('click', captureSelfie);
+      document.getElementById('retakeSelfieBtn').addEventListener('click', () => {
+        appState.selfieDataUrl = null;
+        renderSelfiePreview();
+        startCamera();
+      });
+      document.getElementById('uploadSelfieInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          stopCamera();
+          appState.selfieDataUrl = ev.target.result;
+          renderSelfiePreview();
+          showToast('Photo uploaded!', 'success');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Simulation Controls
+      ['simSubstance', 'simMass', 'simTi', 'simTf'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateSimulationData);
+      });
+      ['simMassNum', 'simTiNum', 'simTfNum'].forEach((numId, idx) => {
+        const rangeId = ['simMass', 'simTi', 'simTf'][idx];
+        document.getElementById(numId).addEventListener('input', (e) => {
+          document.getElementById(rangeId).value = e.target.value;
+          updateSimulationData();
+        });
+      });
+
+      // Scratchpad Controls
+      document.getElementById('toggleScratchpadBtn').addEventListener('click', () => {
+        playClickSound();
+        const body = document.getElementById('scratchpadBody');
+        const chev = document.getElementById('scratchpadChevron');
+        body.classList.toggle('hidden');
+        chev.textContent = body.classList.contains('hidden') ? '▼' : '▲';
+        if (!body.classList.contains('hidden')) setTimeout(resizeScratchpad, 50);
+      });
+      document.querySelectorAll('.pen-color-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          playClickSound();
+          isEraser = false;
+          penColor = btn.dataset.color;
+          document.getElementById('eraserBtn').classList.remove('ring-2', 'ring-amber-500');
+        });
+      });
+      document.getElementById('eraserBtn').addEventListener('click', () => {
+        playClickSound();
+        isEraser = !isEraser;
+        document.getElementById('eraserBtn').classList.toggle('ring-2', isEraser);
+        document.getElementById('eraserBtn').classList.toggle('ring-amber-500', isEraser);
+      });
+      document.getElementById('clearScratchBtn').addEventListener('click', () => {
+        playClickSound();
+        sCtx.clearRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+      });
+      document.getElementById('undoScratchBtn').addEventListener('click', () => {
+        playClickSound();
+        if (scratchHistory.length === 0) return;
+        const prev = scratchHistory.pop();
+        const img = new Image();
+        img.onload = () => {
+          sCtx.clearRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+          sCtx.drawImage(img, 0, 0);
+        };
+        img.src = prev;
+      });
+
+      // Save / Load / Export / New Attempt
+      document.getElementById('saveProgressBtn').addEventListener('click', saveProgressFile);
+      document.getElementById('loadProgressInput').addEventListener('change', loadProgressFile);
+      document.getElementById('downloadSummaryBtn').addEventListener('click', downloadSummaryPNG);
+      document.getElementById('newAttemptBtn').addEventListener('click', startNewAttempt);
+
+      // Initialize Everything
+      updateDbDisplays();
+      updateSimulationData();
+      renderQuizParts();
+      resizeThemeCanvas();
+      window.addEventListener('resize', () => {
+        resizeThemeCanvas();
+        if (!document.getElementById('scratchpadBody').classList.contains('hidden')) resizeScratchpad();
+      });
+      animateThemeBackground();
+      animateThermalLab();
+    });
+  </script>
+</body>
+</html>
